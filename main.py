@@ -38,7 +38,6 @@ def tsp_min(d, n):
         if not rest: continue
         for i in members[mask]:
             c = dp[mask][i]
-            if c == INF: continue
             di = d[i]
             for j, nm in rest:
                 v = c + di[j]
