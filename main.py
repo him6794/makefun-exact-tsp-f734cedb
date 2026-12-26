@@ -1,3 +1,6 @@
+# Exact TSP: Held-Karp DP over subsets (m = n-1 non-depot cities).
+# _tables(m) precomputes, per mask, the submask members and the (next, mask|next)
+# transitions, cached per m; tsp_min runs the DP over those tables.
 import os, sys
 INF = 1 << 62
 _CACHE = {}
