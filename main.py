@@ -1,3 +1,5 @@
+# Exact TSP: Held-Karp DP over subsets of cities 1..n-1, precomputed mask
+# member lists, symmetric distances. stdlib only.
 import os, sys
 
 INF = 1 << 62
