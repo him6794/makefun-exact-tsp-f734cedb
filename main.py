@@ -41,9 +41,11 @@ def tsp_min(d, n):
         for j, nm in rest:
             dst = dp[nm]
             cj = cols[j]
+            best_local = dst[j]
             for i in members[mask]:
                 v = src[i] + cj[i]
-                if v < dst[j]: dst[j] = v
+                if v < best_local: best_local = v
+            dst[j] = best_local
     best = INF
     for i in range(1, n):
         v = dp[full][i] + d[i][0]
