@@ -27,7 +27,7 @@ def _tables(m):
 def tsp_min(d, n):
     m = n - 1
     if m <= 0: return 0
-    if m == 1: return 2 * d[0][1]
+    if m == 1: return d[0][1] + d[1][0]
     members, trans = _tables(m)
     full = (1 << m) - 1
     dp = [[INF] * n for _ in range(1 << m)]
