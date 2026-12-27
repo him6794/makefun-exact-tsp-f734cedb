@@ -36,12 +36,12 @@ def tsp_min(d, n):
     for mask in range(1, 1 << m):
         rest = trans[mask]
         if not rest: continue
-        for i in members[mask]:
-            c = dp[mask][i]
-            di = d[i]
-            for j, nm in rest:
-                v = c + di[j]
-                if v < dp[nm][j]: dp[nm][j] = v
+        src = dp[mask]
+        for j, nm in rest:
+            dst = dp[nm]
+            for i in members[mask]:
+                v = src[i] + d[i][j]
+                if v < dst[j]: dst[j] = v
     best = INF
     for i in range(1, n):
         v = dp[full][i] + d[i][0]
