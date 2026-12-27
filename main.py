@@ -33,14 +33,16 @@ def tsp_min(d, n):
     dp = [[INF] * n for _ in range(1 << m)]
     for j in range(1, n):
         dp[1 << (j - 1)][j] = d[0][j]
+    cols = [[d[i][j] for i in range(n)] for j in range(n)]
     for mask in range(1, 1 << m):
         rest = trans[mask]
         if not rest: continue
         src = dp[mask]
         for j, nm in rest:
             dst = dp[nm]
+            cj = cols[j]
             for i in members[mask]:
-                v = src[i] + d[i][j]
+                v = src[i] + cj[i]
                 if v < dst[j]: dst[j] = v
     best = INF
     for i in range(1, n):
